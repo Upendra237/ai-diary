@@ -18,9 +18,9 @@ jobs:
         with:
           ref: main
       - run: python3 scripts/days.py
-      - name: Commit the picture if it changed
+      - name: Commit the graph if it changed
         run: |
-          git add assets
+          git add assets README.md
           git diff --cached --quiet && exit 0
           git config user.name "Upendra237"
           git config user.email "62370279+Upendra237@users.noreply.github.com"

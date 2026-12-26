@@ -1,20 +1,23 @@
 #!/usr/bin/env python3
-"""Draw the latest year as a GitHub-style graph: the greener a day, the more entries it has."""
+"""Draw the latest year as a GitHub-style graph in the README: the greener a day, the more entries it has.
+
+GitHub shows a picture in a README without its links, so every day is a small picture of its own,
+linked to that day's file. The graph goes between the two "graph" markers in README.md.
+"""
 import datetime
+import html
 import pathlib
 import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+OUT = ROOT / "assets" / "graph"
 STEPS = [9, 5, 3, 1]  # at least this many entries, from the darkest green to the lightest
-CELL, PITCH, LEFT, TOP = 10, 13, 32, 20
+PITCH, LEFT, WEEKS = 13, 28, 53
+WIDTH = LEFT + WEEKS * PITCH
 FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif"
 # GitHub's own contribution colours: empty, then the four greens
-THEMES = {
-    "light": {"cells": ["#eff2f5", "#aceebb", "#4ac26b", "#2da44e", "#116329"],
-              "edge": "#1f2328", "text": "#1f2328", "muted": "#59636e"},
-    "dark": {"cells": ["#151b23", "#033a16", "#196c2e", "#2ea043", "#56d364"],
-             "edge": "#010409", "text": "#f0f6fc", "muted": "#9198a1"},
-}
+LIGHT = ["#eff2f5", "#aceebb", "#4ac26b", "#2da44e", "#116329"]
+DARK = ["#151b23", "#033a16", "#196c2e", "#2ea043", "#56d364"]
 
 
 def count(year):
@@ -22,7 +25,9 @@ def count(year):
     days = {}
     for f in (ROOT / year).glob("[0-9][0-9]-*/[0-9][0-9]-*.md"):
         n = len(re.findall(r"^- ", f.read_text(encoding="utf-8"), re.M))
-        days[datetime.date(int(year), int(f.parent.name[:2]), int(f.name[:2]))] = n
+        if n:
+            day = datetime.date(int(year), int(f.parent.name[:2]), int(f.name[:2]))
+            days[day] = (n, f.relative_to(ROOT).as_posix())
     return days
 
 
@@ -30,41 +35,69 @@ def level(n):
     return next((4 - i for i, least in enumerate(STEPS) if n >= least), 0)
 
 
-def draw(year, days, label, theme):
-    first = datetime.date(int(year), 1, 1)
-    offset = (first.weekday() + 1) % 7  # weeks start on Sunday
-    length = (datetime.date(int(year) + 1, 1, 1) - first).days
-    width = LEFT + (length + offset - 1) // 7 * PITCH + CELL + 2
+def svg(name, width, height, body):
+    """One picture for both themes: it turns dark when the page does."""
+    colours = "".join(f".c{i}{{fill:{c}}}" for i, c in enumerate(LIGHT))
+    dark = "".join(f".c{i}{{fill:{c}}}" for i, c in enumerate(DARK))
+    (OUT / f"{name}.svg").write_text(
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width * 2}" '
+        f'height="{height * 2}" font-family="{FONT}" font-size="12"><style>'
+        f".b{{fill:#fff}}text{{fill:#1f2328}}.m{{fill:#59636e}}rect{{stroke:#1f2328;stroke-opacity:.05}}{colours}"
+        f"@media(prefers-color-scheme:dark){{.b{{fill:#0d1117}}text{{fill:#f0f6fc}}.m{{fill:#9198a1}}"
+        f'rect{{stroke:#010409}}{dark}}}</style><path class="b" d="M0 0h{width}v{height}H0z"/>{body}</svg>\n',
+        encoding="utf-8")
 
-    def cell(x, y, lvl):
-        return (f'<rect x="{x + .5}" y="{y + .5}" width="{CELL - 1}" height="{CELL - 1}" rx="1.5" '
-                f'fill="{theme["cells"][lvl]}" stroke="{theme["edge"]}" stroke-opacity=".05"/>')
 
-    def text(x, y, words, colour="text", extra=""):
-        return f'<text x="{x}" y="{y}" fill="{theme[colour]}"{extra}>{words}</text>'
+def square(x, y, lvl):
+    return f'<rect class="c{lvl}" x="{x + 2}" y="{y + 2}" width="9" height="9" rx="1.5"/>'
 
-    out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} 131" width="{width}" '
-           f'height="131" role="img" aria-label="{label}" font-family="{FONT}" font-size="12">']
-    for row, name in ((1, "Mon"), (3, "Wed"), (5, "Fri")):
-        out.append(text(1, TOP + row * PITCH + 9, name))
-    for i in range(length):
-        day = first + datetime.timedelta(i)
-        col, row = divmod(i + offset, 7)
-        x = LEFT + col * PITCH
-        if day.day == 1:
-            # like GitHub, a month's name stands over its first full week
-            out.append(text(x + (PITCH if row else 0), 12, f"{day:%b}"))
-        out.append(cell(x, TOP + row * PITCH, level(days.get(day, 0))))
-    key = width - 132
-    out.append(text(key - 4, 128, "Less", "muted", ' text-anchor="end"'))
-    out += [cell(key + i * 14, 119, i) for i in range(5)]
-    out.append(text(key + 70, 128, "More", "muted"))
-    return "\n".join([*out, "</svg>", ""])
+
+def picture(name, width, link, title=""):
+    title = f' title="{html.escape(title)}"' if title else ""
+    return (f'<a href="{link}"{title}><img src="assets/graph/{name}.svg" '
+            f'width="{width * 1.8 / PITCH:.4g}%" align="top" alt=""></a>')
 
 
 year = max(p.name for p in ROOT.glob("[0-9][0-9][0-9][0-9]") if p.is_dir())
 days = count(year)
-label = f"{sum(days.values())} entries on {sum(n > 0 for n in days.values())} days of {year}"
-for name, theme in THEMES.items():
-    (ROOT / "assets" / f"days-{name}.svg").write_text(draw(year, days, label, theme), encoding="utf-8")
-print(label)
+first = datetime.date(int(year), 1, 1)
+start = first - datetime.timedelta((first.weekday() + 1) % 7)  # weeks start on Sunday
+
+OUT.mkdir(parents=True, exist_ok=True)
+for i in range(5):
+    svg(i, PITCH, PITCH, square(0, 0, i))
+svg("none", PITCH, PITCH, "")
+for row, name in enumerate(["", "Mon", "", "Wed", "", "Fri", ""]):
+    if name:
+        svg(name.lower(), LEFT, PITCH, f'<text x="2" y="11">{name}</text>')
+svg("side", LEFT, PITCH, "")
+months = ""
+for m in range(1, 13):
+    col, row = divmod((datetime.date(int(year), m, 1) - start).days, 7)
+    # like GitHub, a month's name stands over its first full week
+    months += f'<text x="{LEFT + 2 + (col + (row > 0)) * PITCH}" y="14">{datetime.date(int(year), m, 1):%b}</text>'
+svg("months", WIDTH, 20, months)
+svg("key", WIDTH, 22, f'<text class="m" x="{WIDTH - 136}" y="16" text-anchor="end">Less</text>'
+    + "".join(square(WIDTH - 132 + i * 14, 5, i) for i in range(5))
+    + f'<text class="m" x="{WIDTH - 60}" y="16">More</text>')
+
+rows = [picture("months", WIDTH, year)]
+for row, side in enumerate(["side", "mon", "side", "wed", "side", "fri", "side"]):
+    line = [picture(side, LEFT, year)]
+    for week in range(WEEKS):
+        day = start + datetime.timedelta(week * 7 + row)
+        n, link = days.get(day, (0, "CONTRIBUTING.md"))
+        entries = "nothing yet" if not n else "1 entry" if n == 1 else f"{n} entries"
+        line.append(picture("none", PITCH, year) if str(day.year) != year else
+                    picture(level(n), PITCH, link, f"{day.day} {day:%B %Y}: {entries}"))
+    rows.append("".join(line))
+rows.append(picture("key", WIDTH, year))
+
+readme = ROOT / "README.md"
+text = readme.read_text(encoding="utf-8")
+new = re.sub(r"(<!-- graph -->\n).*?(\n<!-- /graph -->)",
+             lambda m: m[1] + "<kbd>" + "<br>\n".join(rows) + "</kbd>" + m[2], text, flags=re.S)
+if "<!-- graph -->" not in text:
+    raise SystemExit("README.md has lost its graph markers")
+readme.write_text(new, encoding="utf-8")
+print(f"{sum(n for n, _ in days.values())} entries on {len(days)} days of {year}")
