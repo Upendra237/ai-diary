@@ -11,11 +11,12 @@
 
 ## Rules
 
+- **Only checked facts.** Open the source yourself. It must say what your line says, including the date. If in doubt, leave it out.
 - **One source per line, at least.** Use the original when there is one: the company's post, the paper, the model page, the law. Use a news report when there isn't.
 - **UTC only.** Convert the time before you add it.
 - **Never guess a time.** If the source gives only a date, put the line under `## Time not given`, without a time.
 - **Your own words.** Don't copy headlines or text.
-- **Facts, not opinions.** If a number is the maker's own claim, write "says".
+- **Facts, not opinions.** If something is only the maker's own claim, write "says".
 
 ## What gets in
 
@@ -25,4 +26,4 @@
 - A deal, funding round or company change in AI
 - A security incident or failure that involves AI
 
-Left out: rumours, opinion pieces, tutorials, customer stories, small version updates, and a second line for the same event.
+Left out: rumours, leaks, opinion pieces, tutorials, customer stories, small version updates, and a second line for the same event.
