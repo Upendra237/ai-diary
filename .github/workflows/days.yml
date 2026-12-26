@@ -1,0 +1,27 @@
+name: Update the day dots
+
+on:
+  push:
+    branches: [main]
+    paths: ["[0-9][0-9][0-9][0-9]/**", "scripts/days.py"]
+
+permissions:
+  contents: write
+
+concurrency: days
+
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: python3 scripts/days.py
+      - name: Commit the picture if it changed
+        run: |
+          git diff --quiet assets/days.svg && exit 0
+          git config user.name "Upendra237"
+          git config user.email "62370279+Upendra237@users.noreply.github.com"
+          git commit -m "Update the day dots" assets/days.svg
+          git push

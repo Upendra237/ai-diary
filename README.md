@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/days.svg" alt="One dot for every day of a year, one of them lit" width="640">
+<img src="assets/days.svg" alt="One dot for every day of the year. The more entries a day has, the bigger its dot." width="640">
 
 # ai-diary
 
