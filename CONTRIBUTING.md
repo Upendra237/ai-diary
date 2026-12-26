@@ -1,0 +1,28 @@
+# Add to the diary
+
+1. Open the file for the day, or create it: `year/month/day.md`, for example `2026/12-december/21.md`.
+2. Add one line per event, in time order:
+
+   ```
+   - **14:00** What happened, in one sentence. [Source name](https://link)
+   ```
+
+3. Send a pull request.
+
+## Rules
+
+- **One source per line, at least.** Use the original when there is one: the company's post, the paper, the model page, the law. Use a news report when there isn't.
+- **UTC only.** Convert the time before you add it.
+- **Never guess a time.** If the source gives only a date, put the line under `## Time not given`, without a time.
+- **Your own words.** Don't copy headlines or text.
+- **Facts, not opinions.** If a number is the maker's own claim, write "says".
+
+## What gets in
+
+- A model, product, tool or dataset that people can use, or a dated announcement of one
+- A research result with a paper or a report
+- A law, court case or government decision about AI
+- A deal, funding round or company change in AI
+- A security incident or failure that involves AI
+
+Left out: rumours, opinion pieces, tutorials, customer stories, small version updates, and a second line for the same event.
