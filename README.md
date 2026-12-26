@@ -1,6 +1,9 @@
 <div align="center">
 
-<img src="assets/days.svg" alt="One dot for every day of the year. The more entries a day has, the bigger and warmer its dot." width="640">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/days-dark.svg">
+  <img src="assets/days-light.svg" alt="A square for every day of the year. The greener a day, the more entries it has.">
+</picture>
 
 # ai-diary
 

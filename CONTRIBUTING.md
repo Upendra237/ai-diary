@@ -15,7 +15,7 @@
    - What happened, in one sentence. [Source name](https://link)
    ```
 
-3. Send a pull request, one day at a time. The dots in the README update by themselves.
+3. Send a pull request, one day at a time. The graph in the README updates by itself.
 
 ## Rules
 

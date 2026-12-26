@@ -1,4 +1,4 @@
-name: Update the day dots
+name: Update the year graph
 
 on:
   push:
@@ -20,8 +20,9 @@ jobs:
       - run: python3 scripts/days.py
       - name: Commit the picture if it changed
         run: |
-          git diff --quiet assets/days.svg && exit 0
+          git add assets
+          git diff --cached --quiet && exit 0
           git config user.name "Upendra237"
           git config user.email "62370279+Upendra237@users.noreply.github.com"
-          git commit -m "Update the day dots" assets/days.svg
+          git commit -m "Update the year graph"
           git push

@@ -1,19 +1,20 @@
 #!/usr/bin/env python3
-"""Draw assets/days.svg: one dot per day of the latest year, sized by its number of entries."""
+"""Draw the latest year as a GitHub-style graph: the greener a day, the more entries it has."""
 import datetime
 import pathlib
 import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-# (at least this many entries, radius, colour)
-STEPS = [
-    (9, 6.6, "#ff8c1a"),  # orange
-    (6, 6.0, "#ee3f7c"),  # rose
-    (5, 5.4, "#c65fdc"),  # orchid
-    (4, 4.8, "#6a4de0"),  # indigo
-    (2, 4.2, "#35a4ec"),  # sky
-    (1, 3.6, "#17b897"),  # teal
-]
+STEPS = [9, 5, 3, 1]  # at least this many entries, from the darkest green to the lightest
+CELL, PITCH, LEFT, TOP = 10, 13, 32, 20
+FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif"
+# GitHub's own contribution colours: empty, then the four greens
+THEMES = {
+    "light": {"cells": ["#eff2f5", "#aceebb", "#4ac26b", "#2da44e", "#116329"],
+              "edge": "#1f2328", "text": "#1f2328", "muted": "#59636e"},
+    "dark": {"cells": ["#151b23", "#033a16", "#196c2e", "#2ea043", "#56d364"],
+             "edge": "#010409", "text": "#f0f6fc", "muted": "#9198a1"},
+}
 
 
 def count(year):
@@ -25,26 +26,45 @@ def count(year):
     return days
 
 
-def draw(year, days):
+def level(n):
+    return next((4 - i for i, least in enumerate(STEPS) if n >= least), 0)
+
+
+def draw(year, days, label, theme):
     first = datetime.date(int(year), 1, 1)
-    dots, col = [], 0
-    for i in range((datetime.date(int(year) + 1, 1, 1) - first).days):
+    offset = (first.weekday() + 1) % 7  # weeks start on Sunday
+    length = (datetime.date(int(year) + 1, 1, 1) - first).days
+    width = LEFT + (length + offset - 1) // 7 * PITCH + CELL + 2
+
+    def cell(x, y, lvl):
+        return (f'<rect x="{x + .5}" y="{y + .5}" width="{CELL - 1}" height="{CELL - 1}" rx="1.5" '
+                f'fill="{theme["cells"][lvl]}" stroke="{theme["edge"]}" stroke-opacity=".05"/>')
+
+    def text(x, y, words, colour="text", extra=""):
+        return f'<text x="{x}" y="{y}" fill="{theme[colour]}"{extra}>{words}</text>'
+
+    out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} 131" width="{width}" '
+           f'height="131" role="img" aria-label="{label}" font-family="{FONT}" font-size="12">']
+    for row, name in ((1, "Mon"), (3, "Wed"), (5, "Fri")):
+        out.append(text(1, TOP + row * PITCH + 9, name))
+    for i in range(length):
         day = first + datetime.timedelta(i)
-        col, row = divmod(i + first.weekday(), 7)
-        r, look = 2.5, 'fill="#8b949e" opacity=".4"'
-        for least, radius, colour in STEPS:
-            if days.get(day, 0) >= least:
-                r, look = radius, f'fill="{colour}"'
-                break
-        dots.append(f'<circle cx="{col * 14 + 10}" cy="{row * 14 + 10}" r="{r}" {look}/>')
-    width = col * 14 + 20
-    label = f"{sum(days.values())} entries on {sum(n > 0 for n in days.values())} days of {year}"
-    head = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} 104" '
-            f'width="{width}" height="104" role="img" aria-label="{label}">')
-    return "\n".join([head, *dots, "</svg>", ""]), label
+        col, row = divmod(i + offset, 7)
+        x = LEFT + col * PITCH
+        if day.day == 1:
+            # like GitHub, a month's name stands over its first full week
+            out.append(text(x + (PITCH if row else 0), 12, f"{day:%b}"))
+        out.append(cell(x, TOP + row * PITCH, level(days.get(day, 0))))
+    key = width - 132
+    out.append(text(key - 4, 128, "Less", "muted", ' text-anchor="end"'))
+    out += [cell(key + i * 14, 119, i) for i in range(5)]
+    out.append(text(key + 70, 128, "More", "muted"))
+    return "\n".join([*out, "</svg>", ""])
 
 
 year = max(p.name for p in ROOT.glob("[0-9][0-9][0-9][0-9]") if p.is_dir())
-svg, label = draw(year, count(year))
-(ROOT / "assets" / "days.svg").write_text(svg, encoding="utf-8")
+days = count(year)
+label = f"{sum(days.values())} entries on {sum(n > 0 for n in days.values())} days of {year}"
+for name, theme in THEMES.items():
+    (ROOT / "assets" / f"days-{name}.svg").write_text(draw(year, days, label, theme), encoding="utf-8")
 print(label)
