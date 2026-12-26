@@ -12,3 +12,5 @@ Friday. Times in UTC.
 - NVIDIA releases Nemotron-Labs Cascade-3, an open model for coding agents. [NVIDIA](https://research.nvidia.com/labs/nemotron/nemotron-cascade-3)
 - Thinking Machines Lab releases TinkerBench, 20 tasks that test whether AI agents can fine-tune a model from start to finish. [Thinking Machines Lab](https://thinkingmachines.ai/news/tinkerbench)
 - Anthropic says its next Opus model will block research on pretraining AI models. [Anthropic](https://www.anthropic.com/news/expanding-safeguards-ai-research)
+- Apple asks a US court to dismiss OpenAI's 12 counterclaims in their trade secrets case. [9to5Mac](https://9to5mac.com/2026/12/18/apple-cites-openais-ow)
+- OpenAI says researchers correctly identified what their Codex agent had decided only 51% of the time, even for the decisions they rated most important. [OpenAI](https://openai.com/index/human-oversight-of-ai-research)

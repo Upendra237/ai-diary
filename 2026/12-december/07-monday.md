@@ -3,6 +3,7 @@
 Monday. Times in UTC.
 
 - **16:54** GitHub makes Copilot Fusion available on all Copilot plans. It picks the models and the effort for each step of a coding task. [GitHub](https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/)
+- **23:18** Anything, a service for building apps with AI, is shutting down. The apps it hosts go offline on 4 January 2027. [9to5Mac](https://9to5mac.com/2026/12/07/vibe-coding-platform-anything-is-shutting-down-hosted-apps-to-go-offline-soon/)
 
 ## Time not given
 

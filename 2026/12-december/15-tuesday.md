@@ -9,4 +9,4 @@ Tuesday. Times in UTC.
 ## Time not given
 
 - OpenAI says GPT-6 Cyber helped show that a flaw in the NGINX web server can be exploited reliably, where the usual method failed. [OpenAI](https://openai.com/index/dynamic-weird-machine-programming)
-- Anthropic says it disrupted an operation that used Claude to trick foreign nationals into joining Russia's war against Ukraine. [Anthropic](https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia)
+- Anthropic says it banned accounts of a Moscow firm that used Claude to lure job seekers abroad into Russian military work. [Anthropic](https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia)

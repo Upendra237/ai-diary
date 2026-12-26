@@ -24,7 +24,7 @@
 - **The right day.** Use the day the event happened, if the source names it. Otherwise use the day the source was published.
 - **UTC only.** The time is when the source was published. Convert it first, since that can move it to the next day. If there is only a date, keep it as written.
 - **No date on the original?** Add a second source that gives the date.
-- **Never guess a time.** If the source gives only a date, put the line under `## Time not given`, without a time.
+- **Never guess a time.** If the source gives only a date, put the line under `## Time not given`, without a time. If it gives only the month, use that month's `undated.md`.
 - **Your own words.** Don't copy headlines or text.
 - **Facts, not opinions.** If something is only the maker's own claim, write "says".
 

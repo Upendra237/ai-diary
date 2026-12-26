@@ -8,5 +8,5 @@ Monday. Times in UTC.
 ## Time not given
 
 - OpenAI launches Skydive, which lets ChatGPT see and control a Mac in real time, for Pro and Business Premium users. [OpenAI](https://openai.com/index/meet-skydive)
-- DeepSeek updates its V4.1 Flash model to DeepSeek-V4.1-Flash-1214, at the same price. [DeepSeek](https://api-docs.deepseek.com/zh-cn/updates/)
 - Suno releases two music models, v6.1 and v6.1-wild, to subscribers. [Suno](https://suno.com/blog/v6-1-and-v6-1-wild-crisper-vocals-more-control-and-bigger-exploration)
+- OpenAI says it will not build AI that improves itself in a closed loop without people checking it. [OpenAI](https://openai.com/index/preserving-human-understanding)

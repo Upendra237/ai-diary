@@ -8,3 +8,4 @@ Wednesday. Times in UTC.
 ## Time not given
 
 - Perplexity opens the weights of Hydra 1 Flash, its model for research by several agents. [Perplexity](https://www.perplexity.ai/hub/blog/hydra-multi-agent-rl-for-research)
+- Rhode Island, Kentucky, New Mexico and New Hampshire sue nine AI developers in the US and China. They want training and release of high-risk systems halted until independent experts say they are safe. [OPB](https://opb.org/article/2026/12/16/states-sue-openai-meta-anthropic-and-chinese-ai-firms-over-safety)

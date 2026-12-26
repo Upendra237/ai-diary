@@ -24,7 +24,7 @@ The days before it began are being recovered, one by one. If one is missing, you
 
 - **Days and times are in UTC.**
 - **The time is when the linked source was published**, taken from the page or the publisher's own feed.
-- **No published time, no guess.** Those lines sit under "Time not given".
+- **No published time, no guess.** Those lines sit under "Time not given". If only the month is known, they go in that month's `undated.md`.
 - **No source, no line.** Every line is checked against its source before it goes in.
 
 ## Add a day
