@@ -5,8 +5,15 @@ import pathlib
 import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-# (at least this many entries, radius, opacity)
-STEPS = [(11, 6.5, 1), (7, 5.5, 0.9), (4, 4.5, 0.8), (1, 3.5, 0.65)]
+# (at least this many entries, radius, colour)
+STEPS = [
+    (9, 6.6, "#ff8c1a"),  # orange
+    (6, 6.0, "#ee3f7c"),  # rose
+    (5, 5.4, "#c65fdc"),  # orchid
+    (4, 4.8, "#6a4de0"),  # indigo
+    (2, 4.2, "#35a4ec"),  # sky
+    (1, 3.6, "#17b897"),  # teal
+]
 
 
 def count(year):
@@ -25,9 +32,9 @@ def draw(year, days):
         day = first + datetime.timedelta(i)
         col, row = divmod(i + first.weekday(), 7)
         r, look = 2.5, 'fill="#8b949e" opacity=".4"'
-        for least, radius, opacity in STEPS:
+        for least, radius, colour in STEPS:
             if days.get(day, 0) >= least:
-                r, look = radius, f'fill="#e3893a" opacity="{opacity}"'
+                r, look = radius, f'fill="{colour}"'
                 break
         dots.append(f'<circle cx="{col * 14 + 10}" cy="{row * 14 + 10}" r="{r}" {look}/>')
     width = col * 14 + 20
