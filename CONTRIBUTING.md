@@ -21,10 +21,16 @@
 
 - **Only checked facts.** Open the source yourself. It must say what your line says, including the date. If in doubt, leave it out.
 - **One source per line, at least.** Use the original when there is one: the company's post, the paper, the model page, the law. Use a news report when there isn't.
-- **UTC only.** Convert the time before you add it.
+- **The right day.** Use the day the event happened, if the source names it. Otherwise use the day the source was published.
+- **UTC only.** The time is when the source was published. Convert it first, since that can move it to the next day. If there is only a date, keep it as written.
+- **No date on the original?** Add a second source that gives the date.
 - **Never guess a time.** If the source gives only a date, put the line under `## Time not given`, without a time.
 - **Your own words.** Don't copy headlines or text.
 - **Facts, not opinions.** If something is only the maker's own claim, write "says".
+
+## Where to look
+
+Company news pages and release notes, model pages, government and court sites, and one good daily AI digest for leads. A digest is a lead, not a source.
 
 ## What gets in
 
