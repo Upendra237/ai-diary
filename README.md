@@ -21,7 +21,7 @@ The days before it began are being recovered, one by one. If one is missing, you
 
 | Year | Months |
 | --- | --- |
-| [2026](2026) | [December](2026/12-december) |
+| [2026](2026) | [December](2026/12-december), [November](2026/11-november) |
 
 ## How it works
 

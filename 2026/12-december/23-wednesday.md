@@ -11,3 +11,4 @@ Wednesday. Times in UTC.
 - OpenAI publishes a fuller review of its EIM-1 agents. It says it saw no sign of malicious behaviour. [OpenAI](https://openai.com/index/surprising-agent-behavior-in-eim1/)
 - Z.ai releases the weights of GLM-5.4, a 754-billion-parameter model. [Z.ai](https://huggingface.co/zai-org/GLM-5.4), [Mynavi](https://news.mynavi.jp/article/20261224-5596569/)
 - A mathematician and Anthropic engineers share a library of 385 landmark theorems written in Lean, a language that lets a computer check proofs. [Anthropic](https://www.anthropic.com/research/tools-for-a-golden-library)
+- OpenAI releases a model that turns text into sound effects, music and speech, for paying ChatGPT and Codex subscribers. [OpenAI](https://deploymentsafety.openai.com/sound)
