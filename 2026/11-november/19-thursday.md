@@ -2,6 +2,8 @@
 
 Thursday. Times in UTC.
 
+- **18:00** Google opens a preview of Tool Retrieval, which lets Gemini agents load a tool's details only when they need it. [Google](https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-tool-retrieval/)
+
 ## Time not given
 
 - Seven large US companies, including JPMorgan Chase, General Motors and Pfizer, form America's AI Deployer Council to have a say in AI policy. [Axios](https://www.axios.com/2026/11/19/jpmorgan-gm-pfizer-ai-regulation-frontier)
