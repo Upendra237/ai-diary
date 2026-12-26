@@ -10,5 +10,5 @@ Tuesday. Times in UTC.
 ## Time not given
 
 - Google DeepMind introduces AlphaProof Code, and says its agents checked key security properties of Signal's encryption code. [Google DeepMind](https://deepmind.google/blog/introducing-alphaproof-code)
-- Google DeepMind releases Gemini Robotics 2.5. It says a humanoid robot sorted car parts at Mercedes-Benz with 96% success. [Google DeepMind](https://deepmind.google/blog/gemini-robotics-2-5-accelerates-real-world-physical-intelligence/)
+- Google DeepMind introduces Gemini Robotics 2.5. It says a humanoid robot sorted car parts with 96% success in a trial at Mercedes-Benz. [Google DeepMind](https://deepmind.google/blog/gemini-robotics-2-5-accelerates-real-world-physical-intelligence/)
 - Anthropic starts the roadshow for its stock market listing. [Anthropic](https://www.anthropic.com/news/roadshow-launch)

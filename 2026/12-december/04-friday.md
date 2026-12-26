@@ -10,3 +10,4 @@ Friday. Times in UTC.
 - MiniMax launches M4, a model with 2.74 trillion parameters, and says the weights will follow after safety checks. [MiniMax](https://www.minimax.io/blog/m4), [TechNode](https://technode.com/2026/12/04/minimax-launches-m4-flagship-model-with-million-token-context-and-domestic-chip-support/)
 - California signs an agreement that gives its state and local government staff access to OpenAI tools. [OpenAI](https://openai.com/index/expanding-ai-access-california-government)
 - OpenAI publishes six papers written by its AI on the smooth Poincaré conjecture, with a computer-checked proof that an exotic four-dimensional sphere exists. [OpenAI](https://github.com/openai/math/blob/main/history.md)
+- YouTube says it will leave fully AI-made music out of what it pays artists from subscriptions. [TechCrunch](https://techcrunch.com/2026/12/05/youtube-says-its-cutting-off-fully-ai-tracks-from-subscription-payouts/)

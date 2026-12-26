@@ -8,4 +8,4 @@ Thursday. Times in UTC.
 ## Time not given
 
 - US nonprofits sue Anthropic, Google, Meta, OpenAI and SpaceX's AI company to stop them developing more powerful models. [Al Jazeera](https://www.aljazeera.com/news/2026/11/12/us-nonprofits-sue-tech-giants-to-halt-ai-development), [CBS News](https://www.cbsnews.com/news/advocacy-groups-sue-ai-companies/)
-- Mirendil raises $1 billion to build AI that does AI research. [PR Newswire, on Morningstar](https://morningstar.com/news/pr-newswire/20261112sf96115/mirendil-raises-1b-to-democratize-frontier-ai-rd)
+- Mirendil raises $1 billion to build tools that help more people do advanced AI research. [PR Newswire, on Morningstar](https://morningstar.com/news/pr-newswire/20261112sf96115/mirendil-raises-1b-to-democratize-frontier-ai-rd)

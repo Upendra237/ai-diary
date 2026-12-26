@@ -7,6 +7,7 @@ Tuesday. Times in UTC.
 
 ## Time not given
 
+- OpenAI starts merging Chat and Work in ChatGPT, with one shared usage meter, for a small group of Pro subscribers. [The AI Insider](https://theaiinsider.tech/2026/11/26/openai-begins-merging-chatgpts-chat-and-work-into-single-experience-as-heavy-users-voice-limit-concerns/)
 - OpenAI reports that 35 of 322 small proteins designed with GPT-6.2 bound to their targets in lab tests. [R&D World](https://www.rdworldonline.com/proteins-based-on-gpt-6-2-designs-bind-to-five-targets-in-lab-tests/)
 - Dell reports a record $132.3 billion backlog of AI orders, and says AI server revenue rose 291% in a year to $22.0 billion. [SEC filing](https://www.sec.gov/Archives/edgar/data/0001571996/000157199626000050/exhibit991earnings8kq3fy27.htm)
 - Cognition releases SWE-2.1, a coding model trained on top of Kimi K3. [Cognition](https://cognition.com/blog/swe-2-1)
