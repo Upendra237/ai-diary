@@ -10,4 +10,4 @@ Thursday. Times in UTC.
 - Mistral previews two open-weight models built with NVIDIA, Mistral 5 Nano and Mistral 5 Flash. [Mistral](https://mistral.ai/news/mistral-5/)
 - Meta opens Muse Realtime Voice, a speech-to-speech model, to developers. [Meta](https://research.meta.ai/blog/muse-realtime-voice)
 - Newsweek files a proposed class action against OpenAI in New York. It says its articles were used for training without permission or payment. [Al Jazeera](https://aljazeera.com/economy/2026/12/17/newsweek-sues-openai-alleging-copyright-violations-in-training-its-models)
-- US regulators say AI deals that license a startup's technology and hire its key people will ordinarily need a merger filing. [The Next Web](https://thenextweb.com/news/ftc-doj-reverse-acquihires-hsr-merger-filing)
+- US regulators say AI deals that license a startup's technology and hire its key people will ordinarily count as mergers that must be reported, if they are large enough. [The Next Web](https://thenextweb.com/news/ftc-doj-reverse-acquihires-hsr-merger-filing)

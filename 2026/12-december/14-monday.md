@@ -9,5 +9,5 @@ Monday. Times in UTC.
 
 - OpenAI launches Skydive, which lets ChatGPT see and control a Mac in real time, for Pro and Business Premium users. [OpenAI](https://openai.com/index/meet-skydive)
 - Suno releases two music models, v6.1 and v6.1-wild, to subscribers. [Suno](https://suno.com/blog/v6-1-and-v6-1-wild-crisper-vocals-more-control-and-bigger-exploration)
-- OpenAI says it will not build AI that improves itself in a closed loop without people checking it. [OpenAI](https://openai.com/index/preserving-human-understanding)
+- OpenAI says it is not pursuing AI that improves itself in a closed loop without people checking the results. [OpenAI](https://openai.com/index/preserving-human-understanding)
 - OpenAI publishes what it says is a proof of Beal's conjecture, written by its AI. [OpenAI](https://github.com/openai/math/blob/main/history.md)

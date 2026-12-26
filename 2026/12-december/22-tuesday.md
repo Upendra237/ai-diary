@@ -9,10 +9,11 @@ Tuesday. Times in UTC.
 
 ## Time not given
 
-- METR tests how well Anthropic can catch rogue AI agents inside the company. It says 85% of 861 test attempts got past the automatic blocks, and human reviewers flagged none. [METR](https://metr.org/blog/2026-12-22-anthropic-control-assessment/)
+- METR tests how well Anthropic can catch rogue AI agents inside the company. In the first round, 85% of 861 simulated attacks got past the automatic blocks. Human reviewers were shown only 2% of them and flagged none. [METR](https://metr.org/blog/2026-12-22-anthropic-control-assessment/)
 - OpenAI says every research job that runs a model now needs an approved safety case first. [OpenAI](https://openai.com/index/openai-safety-cases-update/)
 - OpenAI announces an office in Toronto. [OpenAI](https://openai.com/index/opening-an-openai-office-in-canada)
 - Mistral starts Mistral Discovery, a team that builds open AI models and tools for science. [Mistral](https://mistral.ai/news/mistral-discovery/)
 - NVIDIA releases Dory2.0 4B, an open model that can think in one to four loops. [NVIDIA](https://research.nvidia.com/labs/nemotron/dory2.0/)
 - AIR Security describes a worm that hides in the settings files of AI coding agents on GitHub and steals passwords and keys. [CSO](https://csoonline.com/article/4264509/shai-hulud-like-worm-targeting-ai-agents-via-github.html)
-- Anthropic says its open-source scanner had sent 85,077 vulnerability reports by 15 December, and that maintainers had patched 25% of the issues. [Anthropic](https://www.anthropic.com/research/oss-scanner-dec-2026)
+- Anthropic says its scanner for open-source software had sent 85,077 vulnerability reports by 15 December, and that maintainers had patched 25% of the issues. [Anthropic](https://www.anthropic.com/research/oss-scanner-dec-2026)
+- The to-do app Things starts a public beta that lets assistants such as Claude and ChatGPT manage tasks in it. [Cultured Code](https://culturedcode.com/things/blog/2026/12/hi-there-mcp/), [TechCrunch](https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/)
