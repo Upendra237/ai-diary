@@ -12,9 +12,9 @@ STEPS = [(11, 6.5, 1), (7, 5.5, 0.9), (4, 4.5, 0.8), (1, 3.5, 0.65)]
 def count(year):
     """Entries per day. Files not named after a day, such as undated.md, are skipped."""
     days = {}
-    for f in (ROOT / year).glob("[0-9][0-9]-*/[0-9][0-9].md"):
+    for f in (ROOT / year).glob("[0-9][0-9]-*/[0-9][0-9]-*.md"):
         n = len(re.findall(r"^- ", f.read_text(encoding="utf-8"), re.M))
-        days[datetime.date(int(year), int(f.parent.name[:2]), int(f.stem))] = n
+        days[datetime.date(int(year), int(f.parent.name[:2]), int(f.name[:2]))] = n
     return days
 
 

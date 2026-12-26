@@ -1,13 +1,21 @@
 # Add to the diary
 
-1. Open the file for the day, or create it: `year/month/day.md`, for example `2026/12-december/21.md`.
-2. Add one line per event, in time order:
+1. Open the file for the day, or create it: `year/month/day-weekday.md`, for example `2026/12-december/21-monday.md`.
+2. Add one line per event, in time order. A new file looks like this:
 
    ```
-   - **14:00** What happened, in one sentence. [Source name](https://link)
+   # 21 December 2026
+
+   Monday. Times in UTC.
+
+   - **16:52** What happened, in one sentence. [Source name](https://link)
+
+   ## Time not given
+
+   - What happened, in one sentence. [Source name](https://link)
    ```
 
-3. Send a pull request.
+3. Send a pull request, one day at a time. The dots in the README update by themselves.
 
 ## Rules
 
