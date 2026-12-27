@@ -1,0 +1,7 @@
+# 21 February 2023
+
+Tuesday. Times in UTC.
+
+## Time not given
+
+- Amazon Web Services and Hugging Face announce a wider partnership to make AI models easier to use in the cloud. [Hugging Face](https://huggingface.co/blog/aws-partnership)
