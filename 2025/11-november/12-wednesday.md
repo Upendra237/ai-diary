@@ -6,3 +6,4 @@ Wednesday. Times in UTC.
 
 - Anthropic says it will invest $50 billion in data centres in the US, starting in Texas and New York. [Anthropic](https://www.anthropic.com/news/anthropic-invests-50-billion-in-american-ai-infrastructure)
 - Anthropic reports a test in which teams programmed a robot dog, and the team with Claude got further. [Anthropic](https://www.anthropic.com/research/project-fetch-robot-dog)
+- Waymo starts offering driverless rides on motorways in Los Angeles, San Francisco and Phoenix. [TechCrunch](https://techcrunch.com/2025/11/12/waymo-robotaxis-are-now-giving-rides-on-freeways-in-these-3-cities/)
