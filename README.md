@@ -65,4 +65,6 @@ Help fill in ai-diary, a day-by-day history of AI: https://github.com/Upendra237
    fork and account.
 ```
 
+© 2026 Upendra237. The entries are free to reuse under [CC BY 4.0](LICENSE) if you credit ai-diary. The script is under the [MIT licence](scripts/LICENSE).
+
 Maintained by [Upendra237](https://github.com/Upendra237).
