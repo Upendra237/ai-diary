@@ -15,3 +15,4 @@ Friday. Times in UTC.
 - Apple asks a US court to dismiss OpenAI's 12 counterclaims in their trade secrets case. [9to5Mac](https://9to5mac.com/2026/12/18/apple-cites-openais-ow)
 - OpenAI says researchers correctly identified what their Codex agent had decided only 51% of the time, even for the decisions they rated most important. [OpenAI](https://openai.com/index/human-oversight-of-ai-research)
 - The US adds 47 entities to its export blacklist, many of them over the risk of advanced chips or computing being diverted. [Global Sanctions](https://globalsanctions.com/2026/12/us-adds-47-entities-including-to-entity-list-over-advanced-chip-diversion-pakistan-military-programmes-and-russia/)
+- Anthropic starts rolling out saved logins, a test feature that lets Claude sign in to websites, to paying users in the US. [Anthropic](https://claude.com/changelog/saved-logins-for-browser-tasks)
