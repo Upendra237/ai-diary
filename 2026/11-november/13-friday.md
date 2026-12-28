@@ -11,3 +11,4 @@ Friday. Times in UTC.
 - llama.cpp, the open-source tool for running AI models on ordinary computers, reaches version 1.0. [Hugging Face](https://huggingface.co/blog/ggml-org/llama-cpp-v1)
 - Apple starts selling HomeView, a $299 home display that runs Siri AI. [Apple](https://www.apple.com/newsroom/2026/11/apple-homeview-available-today/)
 - Anthropic publishes advice on designing, running and reporting AI safety evaluations. [Anthropic](https://www.anthropic.com/research/building-strong-safety-evaluations)
+- Tesla lets selected customers order its Cybercab for personal use, for $29,990 and $299 a month. The car works only in approved areas. [TechCrunch](https://techcrunch.com/2026/11/14/tesla-opens-cybercab-pre-orders-for-personal-use-with-geo-restrictions-and-a-299-monthly-fee/)

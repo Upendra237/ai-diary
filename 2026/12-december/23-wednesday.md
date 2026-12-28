@@ -3,6 +3,7 @@
 Wednesday. Times in UTC.
 
 - **16:43** Cloudflare says calls to its cyberattack response team are up 3,000% since 1 December, as attackers use AI tools that work on their own. [TechCrunch](https://techcrunch.com/2026/12/23/cloudflare-reports-3000-jump-in-cyberattack-response-calls-in-december-as-ai-hacking-takes-off/)
+- **19:27** Tesla delivers its first Cybercab, a two-seat car with no steering wheel or pedals, to a private customer. [TechCrunch](https://techcrunch.com/2026/12/23/tesla-delivers-its-first-cybercab-to-a-private-customer/)
 - **22:19** Sam Altman calls for a US federal agency for AI systems that could cause catastrophic harm. [TechCrunch](https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/)
 
 ## Time not given
